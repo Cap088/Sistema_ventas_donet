@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Petfriend_DotNet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+33450b06cab74937b1a2f08a360db0d23bae96a3")]
 [assembly: System.Reflection.AssemblyProductAttribute("Petfriend_DotNet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Petfriend_DotNet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

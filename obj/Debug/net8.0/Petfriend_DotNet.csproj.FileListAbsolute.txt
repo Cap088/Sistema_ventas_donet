@@ -49,3 +49,4 @@ C:\Users\Chrisalhan\Desktop\Petfriend_DotNet\obj\Debug\net8.0\refint\Petfriend_D
 C:\Users\Chrisalhan\Desktop\Petfriend_DotNet\obj\Debug\net8.0\Petfriend_DotNet.pdb
 C:\Users\Chrisalhan\Desktop\Petfriend_DotNet\obj\Debug\net8.0\Petfriend_DotNet.genruntimeconfig.cache
 C:\Users\Chrisalhan\Desktop\Petfriend_DotNet\obj\Debug\net8.0\ref\Petfriend_DotNet.dll
+C:\Users\Chrisalhan\Desktop\Petfriend_DotNet\obj\Debug\net8.0\Petfriend_DotNet.sourcelink.json

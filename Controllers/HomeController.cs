@@ -28,6 +28,7 @@ public class HomeController : Controller
     public IActionResult Nosotros() => View();
     public IActionResult Contactanos() => View();
     public IActionResult Carrito() => View();
+    public IActionResult Checkout() => View();
 
     // --- LÓGICA DE PRODUCTOS ---
     [HttpGet]
@@ -172,6 +173,18 @@ public class HomeController : Controller
                         cmdVenta.Parameters.AddWithValue("@email", email_cliente);
                         cmdVenta.Parameters.AddWithValue("@dir", direccion_envio);
                         int idVenta = Convert.ToInt32(cmdVenta.ExecuteScalar());
+
+                        string queryPago = @"INSERT INTO pagos (id_venta, numero_tarjeta, fecha_expiracion, codigo_cvv, monto) 
+                     VALUES (@idV, @numT, @fecE, @cvv, @monto)";
+
+                        MySqlCommand cmdPago = new MySqlCommand(queryPago, conn, trans);
+                        cmdPago.Parameters.AddWithValue("@idV", idVenta);
+                        cmdPago.Parameters.AddWithValue("@numT", numero_tarjeta); // Viene del formulario
+                        cmdPago.Parameters.AddWithValue("@fecE", fecha_expiracion); // Viene del formulario
+                        cmdPago.Parameters.AddWithValue("@cvv", codigo_cvv); // Viene del formulario
+                        cmdPago.Parameters.AddWithValue("@monto", total_venta); // Viene del formulario
+
+                        cmdPago.ExecuteNonQuery();
 
                         var productos = JsonConvert.DeserializeObject<List<CarritoItem>>(carrito_data ?? "[]");
                         foreach (var item in productos)
