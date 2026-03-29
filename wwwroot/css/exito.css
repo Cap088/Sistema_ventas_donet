@@ -1,0 +1,68 @@
+.exito-body {
+    background: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0; font-family: 'Arial', sans-serif;
+}
+
+.exito-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+}
+
+.check-icon {
+    font-size: 50px;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+.num-orden {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 8px 15px;
+    background: #fff3e0;
+    border: 1px dashed #ff9100;
+    color: #e68200;
+    font-weight: bold;
+}
+
+.btns-container {
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.btn-factura {
+    background: #333;
+    color: white;
+}
+
+
+.btn-volver {
+    background: #ff9100;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}

@@ -1,0 +1,189 @@
+@* retirar layout de ruta de .net *@
+@{
+    Layout = null;
+}
+@*Inicio del codigo html*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactanos - Petsfriends</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="~/css/Contactanos.css">
+  <link rel="stylesheet" href="~/css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+</head>
+<body>
+  <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/Home/Index">
+                    <img src="~/img/logo/logo.png" alt="PetsFriend">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="/Home/productos">Productos</a></li>
+                    <li><a href="/Home/servicios">Servicios</a></li>
+                    <li><a href="/Home/nosotros">Nosotros</a></li>
+                    <li><a href="/Home/contactanos">Contactanos</a></li>
+
+                    @if (Context.Session.GetString("user_name") != null)
+                    {
+                        <li class="user-info">
+                            <span style="color: #ff9100; font-weight: bold;">Hola,
+                                @Context.Session.GetString("user_name")</span>
+                            </li>
+
+                            @if (Context.Session.GetString("rol") == "administrador")
+                            {
+                                <li>
+                                    <a href="/Admin/Dashboard" style="color: #00bcd4; font-weight: bold;">Panel Admin</a>
+                                </li>
+                            }
+
+                            <li>
+                                <a href="/Home/Logout" onclick="localStorage.removeItem('carrito');"
+                                  style="color: rgb(43, 42, 42);"> Cerrar Sesión</a>
+                            </li>
+                        }
+                else
+                        {
+                            <li><a href="/Home/Login">Login</a></li>
+                        }
+
+                        <a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+  <div class="contenedor1">
+    <div class="seccion1">
+      <div>
+        <h2>Nos puedes encontrar en redes sociales como</h2>
+        <p>petsfriends en instagram </p>
+        <p>Petsfriends.org en facebook</p>
+        <p>Petsfriends.com en nuestra pagina web</p>
+      </div>
+      <div class="iconosRedes">
+          <a href="#"><img src="~/img/facebook.PNG" alt="Facebook"></a>
+          <a href="#"><img src="~/img/instagram.PNG" alt="Instagram"></a>
+          <a href="#"><img src="~/img/youtube.PNG" alt="Youtube"></a>
+          <a href="#"><img src="~/img/google.PNG" alt="Google"></a>
+      </div>
+
+    </div>
+
+    <div class="seccion2">
+      <h2>Nuestro horario de atención es: 8 am a 6 pm</h2>
+      <p>Puedes contactarnos por el whatsapp 3104503040 y llamar al mismo numero donde nuestros asesores te esperan</p>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <form class="contact-form">
+      <div class="input-row-top">
+        <div class="form-group">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono:</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        </div>
+      </div>
+
+      <div class="input-row-bottom">
+        <div class="form-group full-width">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." rows="5" required></textarea>
+        </div>
+      </div>
+      <div class="checkbox c1">
+        <input type="checkbox">
+        <label for="">Política de tratamiento de datos</label>
+      </div>
+      <div class="checkbox c2">
+        <input type="checkbox">
+        <label for="">Deseo recibir respuesta por correo</label>
+      </div>
+      <button type="submit">Enviar Mensaje</button>
+
+    </form>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-section">
+      <ul>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Servicio al cliente</a></li>
+        <li><a href="#">Misión</a></li>
+        <li><a href="#">Visión</a></li>
+        <li><a href="#">¿Cómo comprar?</a></li>
+        <li><a href="#">Catálogo</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <ul>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Cambios y devoluciones</a></li>
+        <li><a href="#">Protección de datos</a></li>
+        <li><a href="#">Política de cookies</a></li>
+        <li><a href="#">SIC PQR</a></li>
+        <li><a href="#">Tratamiento de datos</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <ul>
+        <li><a href="#">Medios de pago</a></li>
+        <li><a href="#">Estatuto del consumidor</a></li>
+        <li><a href="#">Mapa del sitio</a></li>
+        <li><a href="#">SIC Comercio</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <ul>
+        <li><a href="#">Descarga la APP Homecenter</a></li>
+        <li><a href="#">Apple Store</a></li>
+        <li><a href="#">Google Store</a></li>
+      </ul>
+      <div class="iconosFooter">
+        <a href="#"><img src="~/img/facebook.PNG" alt="Facebook"></a>
+          <a href="#"><img src="~/img/instagram.PNG" alt="Instagram"></a>
+          <a href="#"><img src="~/img/youtube.PNG" alt="Youtube"></a>
+          <a href="#"><img src="~/img/google.PNG" alt="Google"></a>
+      </div>
+    </div>
+  </footer>
+  <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+          menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('activo');
+            console.log("Menú toggled");
+          });
+        } else {
+          console.error("No se encontró el botón o el menú.");
+        }
+      });
+  </script>
+</body>
+
+</html>

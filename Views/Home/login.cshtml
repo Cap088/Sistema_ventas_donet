@@ -1,0 +1,53 @@
+@* retirar layout de ruta de .net *@
+@{
+  Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Petsfriends</title>
+  <link rel="stylesheet" href="~/css/Login.css" />
+</head>
+
+<body>
+  <div class="contenedor-login-1">
+    <div class="contenedor-login-2">
+      <div class="contenedor-login-3">
+        <div class="logo">
+          <a href="/Home/Index">
+            <img src="~/img/logo/logo.png" alt="PetsFriend" title="!Volver al inicio!">
+          </a>
+        </div>
+        <h4>Iniciar Sesión</h4>
+      </div>
+
+      @if (ViewBag.Error != null)
+      {
+        <p style="color: #ff4d4d; text-align: center; font-weight: bold; background: #ffe6e6; padding: 10px; border-radius: 5px; border: 1px solid #ff4d4d;">
+          @ViewBag.Error
+        </p>
+      }
+
+      <form action="/Home/Login" method="POST">
+        @Html.AntiForgeryToken() @* Añade esto por seguridad *@
+
+        <label for="email">Email</label>
+        <input type="email" name="email" required placeholder="Correo">
+
+        <label for="password">Password</label>
+        <input type="password" name="password" required placeholder="Contraseña">
+
+        <button type="submit" class="boton-enviar">Iniciar Sesión</button>
+
+        <h6>¿no tienes cuenta?</h6>
+        <a href="/Home/Registro" class="boton-registro">Registrarse</a>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

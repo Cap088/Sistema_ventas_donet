@@ -1,0 +1,322 @@
+
+* {
+  text-decoration: none;
+  list-style: none;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+section {
+  margin: 10px 66px 10px 66px;
+}
+h2 {
+  font-size: 50px;
+  font-weight: 300;
+  margin-top: 0%;
+  margin-bottom: 10px;
+}
+h4 {
+  font-size: 30px;
+  font-weight: 200;
+  margin-top: 0%;
+  margin-bottom: 5px;
+}
+p {
+  font-size: 20px;
+  margin-top: 0%;
+  margin-bottom: 5px;
+}
+.contenedor-tienda {
+  width: 90%;
+  margin-left: 4rem;
+  margin-top: 3rem;
+  padding-left: 4rem;
+  padding-right: 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: #007BFF 2px solid;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px rgba(0, 123, 255, 0.5);
+}
+.img-tienda {
+  justify-content: center;
+  align-items: center;
+}
+.img-tienda-online {
+  width: 420px;
+}
+
+.texto-tienda p{
+  text-align: center;
+}
+
+.facil-rapido {
+  text-align: center;
+  margin-top: 1rem;
+  margin-left: 3rem;
+  margin-right: 3rem;
+}
+
+.contenedor-facil-rapido {
+  display: flex;
+  justify-content: space-between;
+}
+.pro-fav {
+  display: block;
+  border-radius: 15px;
+  border: 2px solid #007bff;
+  box-shadow: 2px 2px 5px rgba(0, 123, 255, 0.5);
+  width: 250px;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-top: 1rem;
+}
+.img-pro-fav {
+  margin: 8px;
+  width: 200px;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+}
+
+.img-facil-rapido {
+  border-radius: 100%;
+}
+.contenedor-ahorrar {
+  background: #007bff;
+  position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffff;
+  margin: 1rem 4rem 1rem 4rem;
+  padding-left: 50px;
+  padding-right: 50px;
+  border-radius: 10px;
+}
+
+.ahorrar {
+  width: 200px;
+  border-radius: 100%;
+}
+.text-ahorrar {
+  width: 60%;
+}
+.empresa {
+  margin-top: 1rem;
+  padding: 1rem 4rem 1rem 4rem;
+  display: flex;
+  justify-content: center;
+
+  background: #00ffa1;
+  border-radius: 15px;
+}
+.text-empresa h4 {
+  text-align: center;
+}
+.p-negrita {
+  font-weight: bold;
+}
+.text-empresa {
+  width: 60%;
+  align-items: center;
+}
+.imagen-empresa {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+}
+.img-empresa {
+  width: 350px;
+  border-radius: 20px;
+}
+
+.mision {
+  background: #007bff;
+  border-radius: 15px;
+  color: #ffff;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 4rem 1rem 4rem;
+}
+.mision-2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.imagen-mision {
+  width: 40%;
+}
+.text-mision {
+  width: 60%;
+  align-content: center;
+}
+.text-mision h4 {
+  text-align: center;
+}
+
+.text-mision p {
+  text-align: end;
+}
+.img-mision {
+  border-radius: 100%;
+}
+.footer {
+  width: 92%;
+  background-color: #007BFF;
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-radius: 20px;
+  padding: 30px 40px;
+  margin: 20px auto 0;
+  gap: 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-section {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section li {
+  margin-bottom: 10px;
+}
+
+.footer-section a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: #d1e9ff;
+  text-decoration: underline;
+}
+
+.iconosFooter {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.iconosFooter img {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s;
+}
+
+.iconosFooter img:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .footer-section {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .iconosFooter {
+    justify-content: center;
+  }
+}
+
+
+
+@media (max-width: 1200px) {
+  section {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+  h2 {
+    font-size: 35px;
+  }
+  h4 {
+    font-size: 25px;
+  }
+  p {
+    font-size: 15px;
+  }
+  .contenedor-tienda {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .img-tienda-online {
+    width: 300px;
+  }
+  .img-pro-fav {
+    width: 120px;
+  }
+  .img-empresa {
+    width: 200px;
+  }
+  .img-mision {
+    width: 200px;
+  }
+}
+@media (max-width: 600px) {
+  .contenedor-tienda {
+    margin-left: 1rem;
+    margin-right: 2rem;
+  }
+  .texto-tienda h2 {
+    font-size: 20px;
+  }
+  h4 {
+    font-size: 20px;
+  }
+  p {
+    font-size: 10px;
+  }
+  .contenedor-tienda {
+    width: 90%;
+    padding-left: 10%;
+    padding-right: 0%;
+  }
+  .img-tienda-online {
+    width: 100px;
+  }
+  .facil-rapido {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .contenedor-facil-rapido {
+    flex-direction: column;
+    justify-self: center;
+  }
+  .pro-fav {
+    display: flex;
+  }
+  .img-pro-fav {
+    width: 40%;
+  }
+  .text-pro-fav {
+    width: 60%;
+  }
+  .img-empresa {
+    width: 120px;
+  }
+  .img-mision {
+    width: 100px;
+  }
+}

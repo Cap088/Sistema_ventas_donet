@@ -1,0 +1,160 @@
+@* retirar layout de ruta de .net *@
+@{
+    Layout = null;
+}
+
+@*Inicio del codigo html*@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicios - Petsfiends</title>
+    <link rel="stylesheet" href="~/css/Servicios.css">
+    <link rel="stylesheet" href="~/css/styles.css">
+    <link rel="icon" href="~/img/favicon.ico">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  </head>
+  <body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/Home/Index">
+                    <img src="~/img/logo/logo.png" alt="PetsFriend">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="/Home/productos">Productos</a></li>
+                    <li><a href="/Home/servicios">Servicios</a></li>
+                    <li><a href="/Home/nosotros">Nosotros</a></li>
+                    <li><a href="/Home/contactanos">Contactanos</a></li>
+
+                    @if (Context.Session.GetString("user_name") != null)
+                    {
+                        <li class="user-info">
+                            <span style="color: #ff9100; font-weight: bold;">Hola,
+                                @Context.Session.GetString("user_name")</span>
+                            </li>
+
+                            @if (Context.Session.GetString("rol") == "administrador")
+                            {
+                                <li>
+                                    <a href="/Admin/Dashboard" style="color: #00bcd4; font-weight: bold;">Panel Admin</a>
+                                </li>
+                            }
+
+                            <li>
+                                <a href="/Home/Logout" onclick="localStorage.removeItem('carrito');"
+                                  style="color: rgb(43, 42, 42);"> Cerrar Sesión</a>
+                            </li>
+                        }
+                    else
+                        {
+                            <li><a href="/Home/Login">Login</a></li>
+                        }
+
+                        <a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    <div class="container">
+      <div class="card">
+        <div class="row">
+          <div class="col-text">
+            <h4 class="title-blue">PetsFriends VetCare</h4>
+            <p>
+              Si tu mascota no va al veterinario,<br />él veterinario va a tu
+              mascota
+            </p>
+          </div>
+          <div class="col-image">
+            <img src="~/img/veterinaria.png" alt="Veterinaria">
+          </div>
+        </div>
+          <a href="#" class="btn">Agendar Cita</a>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div class="col-text">
+            <h4 class="title-colored">Peluquerías para mascotas</h4>
+          </div>
+          <div class="col-image">
+            <img src="~/img/peluqueria.jpg" alt="Peluqueria">
+          </div>
+        </div>
+        <a href="#" class="btn">Agendar Cita</a>
+      </div>
+    </div>
+
+    <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (menuToggle && navMenu) {
+      menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('activo');
+        console.log("Menú toggled");
+      });
+    } else {
+      console.error("No se encontró el botón o el menú.");
+    }
+  });
+</script>
+    <footer class="footer">
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Servicio al cliente</a></li>
+          <li><a href="#">Misión</a></li>
+          <li><a href="#">Visión</a></li>
+          <li><a href="#">¿Cómo comprar?</a></li>
+          <li><a href="#">Catálogo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+          <li><a href="#">Protección de datos</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">SIC PQR</a></li>
+          <li><a href="#">Tratamiento de datos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Medios de pago</a></li>
+          <li><a href="#">Estatuto del consumidor</a></li>
+          <li><a href="#">Mapa del sitio</a></li>
+          <li><a href="#">SIC Comercio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Descarga la APP Homecenter</a></li>
+          <li><a href="#">Apple Store</a></li>
+          <li><a href="#">Google Store</a></li>
+        </ul>
+        <div class="iconosFooter">
+          <a href="#"><img src=~/img/facebook.PNG alt="Facebook"></a>
+          <a href="#"><img src=~/img/instagram.PNG alt="Instagram"></a>
+          <a href="#"><img src=~/img/youtube.PNG alt="Youtube"></a>
+          <a href="#"><img src=~/img/google.PNG alt="Google"></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+
+</html>

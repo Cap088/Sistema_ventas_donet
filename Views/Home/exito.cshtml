@@ -1,0 +1,116 @@
+@* Retirar layout de ruta de .net *@
+@{
+    Layout = null;
+    // Forzamos el tipado para evitar errores de 'dynamic'
+    int idVenta = ViewBag.IdVenta ?? 0;
+    string nombre = ViewBag.Nombre ?? "Cliente";
+    string email = ViewBag.Email ?? "No registrado";
+    string direccion = ViewBag.Direccion ?? "No registrada";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¡Compra Exitosa! - Petsfriends</title>
+    <link rel="stylesheet" href="~/css/exito.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body class="exito-body">
+    <div class="exito-card">
+        <div class="check-icon">✔</div>
+        <h1>¡Compra Exitosa!</h1>
+        <p>Gracias por tu compra, <strong>@nombre</strong>.</p>
+        
+        @* Usamos paréntesis @( variable ) para evitar conflictos con el texto de alrededor *@
+        <div class="num-orden">Orden de Venta: #@(idVenta)</div>
+
+        <div class="btns-container">
+            <button onclick="generarFactura()" class="btn btn-factura">📄 Descargar Factura (PDF)</button>
+            <a href="/Home/productos" class="btn btn-volver">Volver a la Tienda</a>
+        </div>
+    </div>
+
+    <script>
+        // Pasamos los datos de C# a variables de JavaScript seguras al inicio
+        const ventaId = "@(idVenta)";
+        const clienteNombre = "@(nombre)";
+        const clienteEmail = "@(email)";
+        const clienteDireccion = "@(direccion)";
+
+        let productosFactura = [];
+
+        function inicializarDatos() {
+            const datosLocal = localStorage.getItem("carrito");
+            if (datosLocal) {
+                productosFactura = JSON.parse(datosLocal);
+                // Limpiamos el carrito solo después de haberlo copiado a la variable 'productosFactura'
+                localStorage.removeItem("carrito");
+                console.log("Carrito capturado y limpiado con éxito.");
+            }
+        }
+
+        inicializarDatos();
+
+        async function generarFactura() {
+            if (productosFactura.length === 0) {
+                alert("Los datos de la factura ya no están disponibles. Si necesitas otra copia, por favor contacta a soporte.");
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const colorNaranja = [255, 145, 0];
+
+            // Diseño de la factura
+            doc.setFillColor(...colorNaranja);
+            doc.rect(0, 0, 210, 40, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(22);
+            doc.text("PETSFRIEND - FACTURA DE VENTA", 105, 25, { align: "center" });
+
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text("DATOS DE LA ORDEN", 10, 50);
+            doc.setFont("helvetica", "normal");
+            doc.text("Nro Factura: " + ventaId, 10, 56);
+            doc.text("Fecha: " + new Date().toLocaleDateString(), 10, 62);
+            
+            doc.setFont("helvetica", "bold");
+            doc.text("CLIENTE:", 10, 72);
+            doc.setFont("helvetica", "normal");
+            doc.text("Nombre: " + clienteNombre, 10, 78);
+            doc.text("Email: " + clienteEmail, 10, 84);
+            doc.text("Dirección: " + clienteDireccion, 10, 90);
+
+            // Tabla de productos
+            const filas = productosFactura.map(p => [
+                p.nombre || p.nombre_producto || "Producto",
+                "$" + parseFloat(p.precio).toLocaleString(),
+                p.cantidad,
+                "$" + (parseFloat(p.precio) * parseInt(p.cantidad)).toLocaleString()
+            ]);
+
+            doc.autoTable({
+                startY: 100,
+                head: [['Producto', 'Precio Unit.', 'Cant.', 'Subtotal']],
+                body: filas,
+                headStyles: { fillColor: colorNaranja },
+                styles: { halign: 'center' },
+                columnStyles: { 0: { halign: 'left' } }
+            });
+
+            const totalCalc = productosFactura.reduce((acc, p) => acc + (p.precio * p.cantidad), 0);
+            doc.setFontSize(14);
+            doc.setFont("helvetica", "bold");
+            doc.text("TOTAL PAGADO: $" + totalCalc.toLocaleString(), 190, doc.lastAutoTable.finalY + 15, { align: "right" });
+
+            // Generamos el nombre del archivo usando la variable de JS, evitando el conflicto de Razor
+            const nombreArchivo = "Factura_PetsFriend_" + ventaId + ".pdf";
+            doc.save(nombreArchivo);
+        }
+    </script>
+</body>
+</html>

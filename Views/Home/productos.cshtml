@@ -1,0 +1,182 @@
+@* retirar layout de ruta de .net *@
+@{
+    Layout = null;
+}
+
+@*Inicio del codigo html*@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - PetsFriends</title>
+    <link rel="stylesheet" href="~/css/Productos.css">
+    <link rel="stylesheet" href="~/css/styles.css">
+    <script src="~/js/productos.js" defer></script>
+    <link rel="icon" href="~/img/favicon.ico">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+</head>
+  <body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/Home/Index">
+                    <img src="~/img/logo/logo.png" alt="PetsFriend">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="/Home/productos">Productos</a></li>
+                    <li><a href="/Home/servicios">Servicios</a></li>
+                    <li><a href="/Home/nosotros">Nosotros</a></li>
+                    <li><a href="/Home/contactanos">Contactanos</a></li>
+
+                    @if (Context.Session.GetString("user_name") != null)
+                    {
+                        <li class="user-info">
+                            <span style="color: #ff9100; font-weight: bold;">Hola,
+                                @Context.Session.GetString("user_name")</span>
+                            </li>
+
+                            @if (Context.Session.GetString("rol") == "administrador")
+                            {
+                                <li>
+                                    <a href="/Admin/Dashboard" style="color: #00bcd4; font-weight: bold;">Panel Admin</a>
+                                </li>
+                            }
+
+                            <li>
+                                <a href="/Home/Logout" onclick="localStorage.removeItem('carrito');"
+                                  style="color: rgb(43, 42, 42);"> Cerrar Sesión</a>
+                            </li>
+                        }
+                    else
+                        {
+                            <li><a href="/Home/Login">Login</a></li>
+                        }
+
+                        <a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    <div class="banner-container">
+      <div class="banner-slider">
+          <img src="~/img/banners/banner1.jpg" alt="Banner 1" />
+          <img src="~/img/banners/banner2.jpg" alt="Banner 2" />
+          <img src="~/img/banners/banner3.jpg" alt="Banner 3" />
+      </div>
+
+    </div>
+
+    <section class="categoria" id="gatos">
+      <h2>🐱 Gatos</h2>
+      <div class="contenedor-productos" id="productos-gato"></div> </section>
+
+    <section class="categoria" id="perros">
+      <h2>🐶 Perros</h2>
+      <div class="contenedor-productos" id="productos-perro"></div> </section>
+
+    <section class="testimonios" id="testimonios">
+      <div class="contenedor">
+        <h2>Testimonios</h2>
+        <div class="testimonios-grid">
+          <div class="testimonio">
+            <p>"Excelente servicio, muy profesional y rápido. Totalmente recomendado."</p>
+            <span>– Laura M.</span>
+          </div>
+          <div class="testimonio">
+            <p>"El trato que le hicieron a mi mascota superó mis expectativas. Volveré a contratar sus servicios."</p>
+            <span>– Andrés G.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="banner-container">
+
+      <footer class="footer">
+        <div class="footer-section">
+          <ul>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Servicio al cliente</a></li>
+            <li><a href="#">Misión</a></li>
+            <li><a href="#">Visión</a></li>
+            <li><a href="#">¿Cómo comprar?</a></li>
+            <li><a href="#">Catálogo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <ul>
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#">Cambios y devoluciones</a></li>
+            <li><a href="#">Protección de datos</a></li>
+            <li><a href="#">Política de cookies</a></li>
+            <li><a href="#">SIC PQR</a></li>
+            <li><a href="#">Tratamiento de datos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <ul>
+            <li><a href="#">Medios de pago</a></li>
+            <li><a href="#">Estatuto del consumidor</a></li>
+            <li><a href="#">Mapa del sitio</a></li>
+            <li><a href="#">SIC Comercio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <ul>
+            <li><a href="#">Descarga la APP Homecenter</a></li>
+            <li><a href="#">Apple Store</a></li>
+            <li><a href="#">Google Store</a></li>
+          </ul>
+          <div class="iconosFooter">
+              <a href="#"><img src="~/img/facebook.PNG" alt="Facebook"></a>
+              <a href="#"><img src="~/img/instagram.PNG" alt="Instagram"></a>
+              <a href="#"><img src="~/img/youtube.PNG" alt="Youtube"></a>
+              <a href="#"><img src="~/img/google.PNG" alt="Google"></a>
+          </div>
+        </div>
+      </footer>
+
+      <!-- MODAL DE DETALLE -->
+      <div id="modalProducto" class="modal">
+        <div class="modal-content">
+          <span class="cerrar" onclick="cerrarModal()">&times;</span>
+          <div class="modal-galeria">
+            <div class="miniaturas" id="miniaturas"></div>
+            <div class="imagen-principal">
+              <img id="imagenGrande" src alt="Principal">
+            </div>
+            <div class="info-producto">
+              <h2 id="modalNombre"></h2>
+              <p id="modalDescripcion"></p>
+              <p><strong>Precio: $<span id="modalPrecio"></span></strong></p>
+              <div>
+                Cantidad:
+                <button onclick="cambiarCantidad(-1)">-</button>
+                <span id="modalCantidad">1</span>
+                <button onclick="cambiarCantidad(1)">+</button>
+              </div>
+              <button class="btn-agregar-modal" onclick="agregarDesdeModal()"> Agregar al carrito </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script src="~/js/productos-page.js"></script>
+      <script src="~/js/productos.js"></script>
+      <script src="~/js/main.js"></script>
+      <script>
+        AOS.init();
+      </script>
+    </body>
+  </html>

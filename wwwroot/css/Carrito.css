@@ -1,0 +1,250 @@
+/* Estilos generales */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #333;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+header .logo a {
+  color: white;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+}
+
+.carrito-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.item-carrito {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.item-carrito img {
+  width: 100px;
+  height: auto;
+  margin-right: 15px;
+}
+
+.item-carrito div {
+  flex-grow: 1;
+}
+
+.item-carrito button {
+  padding: 5px 10px;
+  margin: 0 5px;
+  background-color: #ddd;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.item-carrito button:hover {
+  background-color: #ccc;
+}
+
+.resumen-total {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.resumen-total h3 {
+  margin: 0 0 10px;
+}
+
+.resumen-total button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.resumen-total button:hover {
+  background-color: #45a049;
+}
+
+/* Estilos para el modal de Compra Exitosa */
+.modal {
+  position: fixed;
+  top: 0px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px); /* Desenfoque del fondo (soporte variable) */
+  -webkit-backdrop-filter: blur(5px); /* Para Safari */
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  animation: fadeInScale 0.3s ease-out; /* Animación de entrada */
+  position: relative;
+}
+
+.carrito-vacio{
+  text-align: center;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+.cerrar:hover {
+  color: #44ff73;
+}
+
+.modal-content h2 {
+  margin: 0 0 20px;
+  color: #2e7d32;
+  font-size: 28px;
+}
+
+.modal-content p {
+  margin: 0 0 20px;
+  color: #555;
+  font-size: 16px;
+}
+
+.modal-content button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.modal-content button:hover {
+  background-color: #45a049;
+}
+
+/* Estilos responsivos */
+@media (max-width: 600px) {
+  .item-carrito {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .item-carrito img {
+    margin-bottom: 10px;
+  }
+
+  .modal-content {
+    padding: 20px;
+    max-width: 90%;
+  }
+}
+
+.controles-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.controles-cantidad button {
+  background-color: #00FFA1;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+
+.btn-eliminar {
+  background-color: #2b2a2a;
+  color: #f30606;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.btn-eliminar:hover {
+  background-color: #ff4444;
+}
+
+/* Botón Ir a Pagar (Grande y llamativo) */
+.btn-finalizar {
+  background-color: #00FFA1;
+  color: rgb(34, 32, 32);
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.btn-finalizar:hover {
+  background-color: #09eb98;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}

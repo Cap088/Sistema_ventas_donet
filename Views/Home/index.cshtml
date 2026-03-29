@@ -1,0 +1,237 @@
+﻿@using Microsoft.AspNetCore.Http
+@* retirar layout de ruta de .net *@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petsfriends</title>
+    <link rel="stylesheet" href="~/css/styles.css">
+    <link rel="icon" href="~/img/favicon.ico">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/Home/Index">
+                    <img src="~/img/logo/logo.png" alt="PetsFriend">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="/Home/productos">Productos</a></li>
+                    <li><a href="/Home/servicios">Servicios</a></li>
+                    <li><a href="/Home/nosotros">Nosotros</a></li>
+                    <li><a href="/Home/contactanos">Contactanos</a></li>
+
+                    @if (Context.Session.GetString("user_name") != null)
+                    {
+                        <li class="user-info">
+                            <span style="color: #ff9100; font-weight: bold;">Hola,
+                                @Context.Session.GetString("user_name")</span>
+                            </li>
+
+                            @if (Context.Session.GetString("rol") == "administrador")
+                            {
+                                <li>
+                                    <a href="/Admin/Dashboard" style="color: #00bcd4; font-weight: bold;">Panel Admin</a>
+                                </li>
+                            }
+
+                            <li>
+                                <a href="/Home/Logout" onclick="localStorage.removeItem('carrito');"
+                                style="color: rgb(43, 42, 42);"> Cerrar Sesión</a>
+                            </li>
+                        }
+                    else
+                        {
+                            <li><a href="/Home/Login">Login</a></li>
+                        }
+
+                        <a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="banner-container">
+            <div class="banner-slider">
+                <img src="~/img/banners/banner1.jpg" alt="Banner 1" />
+                <img src="~/img/banners/banner2.jpg" alt="Banner 2" />
+                <img src="~/img/banners/banner3.jpg" alt="Banner 3" />
+            </div>
+        </div>
+
+        <!-- PRODUCTOS -->
+        <section id="productos" class="productos-section">
+            <h2>Productos destacados</h2>
+            <div class="productos-container"></div>
+        </section>
+
+        <section class="sobre-nosotros" id="sobre">
+            <div class="contenedor">
+                <h2>Sobre Nosotros</h2>
+                <p>Somos una empresa comprometida con la calidad, enfocada en ofrecer
+                    productos y servicios para todo tipos de mascotas.</p>
+                </div>
+            </section>
+
+            <section class="servicios" id="servicios">
+                <div class="contenedor">
+                    <h2>Servicios</h2>
+                    <div class="servicios-grid">
+                        <div class="servicio">
+                            <h3>Guardería</h3>
+                            <p>Cuidado con personal calificado con supervicion de 24 horas.</p>
+                        </div>
+                        <div class="servicio">
+                            <h3>Peluquería</h3>
+                            <p>Cortes a de pelaje a tus mas cotas demanera profecional.</p>
+                        </div>
+                        <div class="servicio">
+                            <h3>Veterinaria</h3>
+                            <p>Profecionales en medicinas y exelente personal cilificados en el
+                                area.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="testimonios" id="testimonios">
+                    <div class="contenedor">
+                        <h2>Testimonios</h2>
+                        <div class="testimonios-grid">
+                            <div class="testimonio">
+                                <p>"Excelente servicio, muy profesional y rápido. Totalmente recomendado."</p>
+                                <span>– Laura M.</span>
+                            </div>
+                            <div class="testimonio">
+                                <p>"El trato que le hicieron a mi mascota superó mis expectativas. Volveré a contratar sus
+                                    servicios."</p>
+                                    <span>– Andrés G.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="contacto" id="contacto">
+                        <div class="contenedor">
+                            <h2>Contáctanos</h2>
+                            <form class="formulario-contacto">
+                                <input type="text" placeholder="Tu nombre" required>
+                                <input type="email" placeholder="Tu correo" required>
+                                <textarea placeholder="Tu mensaje" required></textarea>
+                                <button type="submit">Enviar</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <footer class="footer">
+                        <div class="footer-section">
+                            <ul>
+                                <li><a href="#">Términos y condiciones</a></li>
+                                <li><a href="#">Servicio al cliente</a></li>
+                                <li><a href="#">Misión</a></li>
+                                <li><a href="#">Visión</a></li>
+                                <li><a href="#">¿Cómo comprar?</a></li>
+                                <li><a href="#">Catálogo</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-section">
+                            <ul>
+                                <li><a href="#">Preguntas frecuentes</a></li>
+                                <li><a href="#">Cambios y devoluciones</a></li>
+                                <li><a href="#">Protección de datos</a></li>
+                                <li><a href="#">Política de cookies</a></li>
+                                <li><a href="#">SIC PQR</a></li>
+                                <li><a href="#">Tratamiento de datos</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-section">
+                            <ul>
+                                <li><a href="#">Medios de pago</a></li>
+                                <li><a href="#">Estatuto del consumidor</a></li>
+                                <li><a href="#">Mapa del sitio</a></li>
+                                <li><a href="#">SIC Comercio</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-section">
+                            <ul>
+                                <li><a href="#">Descarga la APP Homecenter</a></li>
+                                <li><a href="#">Apple Store</a></li>
+                                <li><a href="#">Google Store</a></li>
+                            </ul>
+                            <div class="iconosFooter">
+                                <a href="#"><img src="~/img/facebook.PNG" alt="Facebook"></a>
+                                <a href="#"><img src="~/img/instagram.PNG" alt="Instagram"></a>
+                                <a href="#"><img src="~/img/youtube.PNG" alt="Youtube"></a>
+                                <a href="#"><img src="~/img/google.PNG" alt="Google"></a>
+                            </div>
+                        </div>
+                    </footer>
+
+                    <!-- MODAL DE DETALLE -->
+                    <div id="modalProducto" class="modal">
+                        <div class="modal-content">
+                            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+                            <div class="modal-galeria">
+                                <div class="miniaturas" id="miniaturas"></div>
+                                <div class="imagen-principal">
+                                    <img id="imagenGrande" src="~/img/logo/logo.png" alt="Principal">
+                                </div>
+                                <div class="info-producto">
+                                    <h2 id="modalNombre"></h2>
+                                    <p id="modalDescripcion"></p>
+                                    <p><strong>Precio: $<span id="modalPrecio"></span></strong></p>
+                                    <div>
+                                        Cantidad:
+                                        <button onclick="cambiarCantidad(-1)">-</button>
+                                        <span id="modalCantidad">1</span>
+                                        <button onclick="cambiarCantidad(1)">+</button>
+                                    </div>
+                                    <button class="btn-agregar-modal" onclick="agregarDesdeModal()"> Agregar al carrito</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script src="~/js/productos.js"></script>
+                    <script src="~/js/main.js"></script>
+
+                    <script>
+                        AOS.init();
+                    </script>
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                        const menuToggle = document.getElementById('menu-toggle');
+                        const navMenu = document.querySelector('.nav-list');
+
+                        if (menuToggle && navMenu) {
+                        menuToggle.addEventListener('click', () => {
+                        navMenu.classList.toggle('active');
+                        });
+                        } else {
+                        console.error("No se encontró el botón o el menú.");
+                        }
+                        });
+                    </script>
+                </body>
+
+            </html>

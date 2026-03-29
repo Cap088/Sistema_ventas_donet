@@ -1,0 +1,104 @@
+@* Retirar layout de ruta de .net *@
+@{
+  Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Finalizar Compra - Petsfriends</title>
+  <link rel="stylesheet" href="~/css/Checkout.css">
+    <link rel="stylesheet" href="~/css/styles.css">
+    </head>
+
+    <body>
+
+      <header class="header">
+        <div class="header-container">
+          <div class="logo">
+            <a href="/Home/Index">
+              <img src="~/img/logo/logo.png" alt="PetsFriend">
+              </a>
+            </div>
+            <nav class="nav">
+              <ul class="nav-list">
+                <li><a href="/Home/productos">Productos</a></li>
+                <li><a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a></li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+
+        <main class="checkout-container">
+          <h2>Finalizar Pedido</h2>
+
+          <form action="/Home/ProcesarPago" method="POST" id="form-pago">
+            @Html.AntiForgeryToken()
+
+            <div class="form-section">
+              <h3>Información de Envío</h3>
+
+              <input type="text" name="nombre_cliente" value="@Context.Session.GetString("user_name")"
+                     placeholder="Nombre completo" required>
+              <input type="email" name="email_cliente" placeholder="Correo electrónico" required>
+              <input type="text" name="direccion_envio" placeholder="Dirección completa (Ej: Calle 11 # 12 40)" required>
+            </div>
+
+            <div class="form-section">
+              <h3>Datos de Pago</h3>
+              <input type="text" name="numero_tarjeta" placeholder="Número de Tarjeta (16 dígitos)" maxlength="16" required>
+              <div style="display: flex; gap: 10px;">
+                <input type="text" name="fecha_expiracion" placeholder="MM/AA" maxlength="5" required>
+                <input type="text" name="codigo_cvv" placeholder="CVV" maxlength="4" required>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Resumen de Compra</h3>
+              <div id="lista-checkout"></div>
+              <hr>
+              <div class="resumen-item">
+                <strong>Total a pagar:</strong>
+                <strong id="total-checkout">$0</strong>
+              </div>
+              @* Campos ocultos para el carrito y el total *@
+              <input type="hidden" name="carrito_data" id="carrito_data">
+              <input type="hidden" name="total_venta" id="total_input">
+            </div>
+
+            <button type="submit" class="btn-pagar">Confirmar Compra y Pagar</button>
+          </form>
+        </main>
+
+        <script>
+                const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+                const lista = document.getElementById("lista-checkout");
+                const inputCarrito = document.getElementById("carrito_data");
+                const totalText = document.getElementById("total-checkout");
+                const totalInput = document.getElementById("total_input");
+
+                let total = 0;
+
+                if (carrito.length === 0) {
+                    alert("El carrito está vacío");
+                    window.location.href = "/Home/productos";
+                }
+
+                carrito.forEach(item => {
+                    const subtotal = item.precio * item.cantidad;
+                    total += subtotal;
+                    lista.innerHTML += `
+                        <div class="resumen-item">
+                            <span>${item.nombre} (x${item.cantidad})</span>
+                            <span>$${subtotal.toLocaleString()}</span>
+                        </div>`;
+                });
+
+                totalText.innerText = `$${total.toLocaleString()}`;
+                totalInput.value = total;
+                inputCarrito.value = JSON.stringify(carrito);
+        </script>
+      </body>
+
+    </html>

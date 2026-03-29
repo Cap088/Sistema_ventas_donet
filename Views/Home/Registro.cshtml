@@ -1,0 +1,62 @@
+@* retirar layout de ruta de .net *@
+@{
+    Layout = null;
+}
+@*Inicio del codigo html*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Petsfriends</title>
+    <link rel="stylesheet" href="~/css/Registro.css" />
+</head>
+<body>
+    <div class="contenedorGeneral">
+        <div class="logoRegistro">
+            <a href="/Home/Index">
+                <img src="~/img/logo/logo.png" class="logoR">
+            </a>
+        </div>
+        <div class="tituloRegistro">
+            <H2>Registrarse</H2>
+        </div>
+        <form class="formularioR" action="/Home/Registro" method="POST">
+            @Html.AntiForgeryToken()
+
+            <div class="inputsRegistro1">
+                <p>Nombre</p>
+                <input type="text" name="nombre" placeholder="Nombre" id="nombreR" required>
+                <p>Apellido</p>
+                <input type="text" name="apellido" placeholder="Apellido" id="apellidoR" required>
+                <p>Cedula</p>
+                <input type="text" name="cedula" placeholder="Cedula" id="cedulaR" required>
+                <p>Fecha de nacimiento</p>
+                <input type="date" name="fecha_nacimiento" id="fechaNacimientoR" required>
+                <p>Email</p>
+                <input type="email" name="email" placeholder="Em@il" id="emailR" required>
+                <p>Contraseña</p>
+                <input type="password" name="password" placeholder="Contraseña" id="contraseñaR" required>
+            </div>
+
+            <div class="inputRegistro2" id="inputRegistro">
+                <input type="submit" value="Registrarse" class="inputRegistrarse">
+            </div>
+
+            <div class="tyc">
+                <div class="inputTyc i1">
+                    <input type="checkbox" name="terminos" class="input1tyc" id="valuetyc" required>
+                    <p>Acepto los terminos y condiciones</p>
+                </div>
+                <div class="inputTyc i2">
+                    <input type="checkbox" name="envio_credenciales" class="input2tyc" id="envioCredenciales">
+                    <p>Enviar credenciales vía email</p>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+
+</html>

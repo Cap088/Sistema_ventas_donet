@@ -1,0 +1,263 @@
+@* retirar layout de ruta de .net *@
+@{
+    Layout = null;
+}
+
+@*Inicio del codigo html*@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nosotros - Petsfriends</title>
+    <link rel="stylesheet" href="~/css/Nosotros.css">
+    <link rel="stylesheet" href="~/css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  </head>
+  <body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/Home/Index">
+                    <img src="~/img/logo/logo.png" alt="PetsFriend">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="/Home/productos">Productos</a></li>
+                    <li><a href="/Home/servicios">Servicios</a></li>
+                    <li><a href="/Home/nosotros">Nosotros</a></li>
+                    <li><a href="/Home/contactanos">Contactanos</a></li>
+
+                    @if (Context.Session.GetString("user_name") != null)
+                    {
+                        <li class="user-info">
+                            <span style="color: #ff9100; font-weight: bold;">Hola,
+                                @Context.Session.GetString("user_name")</span>
+                            </li>
+
+                            @if (Context.Session.GetString("rol") == "administrador")
+                            {
+                                <li>
+                                    <a href="/Admin/Dashboard" style="color: #00bcd4; font-weight: bold;">Panel Admin</a>
+                                </li>
+                            }
+
+                            <li>
+                                <a href="/Home/Logout" onclick="localStorage.removeItem('carrito');"
+                                  style="color: rgb(43, 42, 42);"> Cerrar Sesión</a>
+                            </li>
+                        }
+                    else
+                        {
+                            <li><a href="/Home/Login">Login</a></li>
+                        }
+
+                        <a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+    <section>
+      <div class="contenedor-tienda">
+        <div class="texto-tienda">
+          <h2>Tu tienda de mascotas online</h2>
+          <p>
+            Ahorra tiempo y dinero haciendo tu compra en PetsFriends.
+
+            <br />
+            Descubre el más amplio stock de productos, las mejores ofertas, y
+            ordena desde la comodidad de tu casa
+          </p>
+        </div>
+        <div class="img-tienda">
+          <img src="~/img/tiendaonline.jpg" class="img-tienda-online">
+        </div>
+      </div>
+      <div class="facil-rapido">
+        <h2>Fácil y rápido</h2>
+        <div class="contenedor-facil-rapido">
+          <div class="pro-fav">
+            <div class="img-pro-fav">
+              <img
+                src="~/img/producto-fav.png"
+                alt
+                width="100%"
+                class="img-facil-rapido" />
+            </div>
+            <div class="text-pro-fav">
+              <h4>Tus productos favoritos a un click</h4>
+              <p>
+                Hacer las compras para tu mascota es ahora más cómodo. Desde tu
+                computadora o móvil, podrás acceder a la más amplia variedad de
+                productos en el mercado.
+              </p>
+            </div>
+          </div>
+          <div class="pro-fav">
+            <div class="img-pro-fav">
+              <img
+                src="~/img/domicilio.png"
+                alt
+                width="100%"
+                class="img-facil-rapido" />
+            </div>
+            <div class="text-pro-fav">
+              <h4>En tu casa en horas</h4>
+              <p>
+                Podrás tener los productos comprados rápidamente en la puerta de
+                tu casa
+              </p>
+            </div>
+          </div>
+          <div class="pro-fav">
+            <div class="img-pro-fav">
+              <img
+                src="~/img/sucursal.png"
+                alt
+                width="100%"
+                class="img-facil-rapido" />
+            </div>
+            <div class="text-pro-fav">
+              <h4>Retira SIN CARGO por una sucursal</h4>
+              <p>
+                En petsfriends.com.co puedes hacer tu pedido, seleccionar la
+                opción "Retiro en Tienda” y elegir tu sucursal PetsFiends más
+                cercana para retirarlo. Te avisaremos cuando tu pedido esté
+                listo para el retiro.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="contenedor-ahorrar">
+      <div class="text-ahorrar">
+        <h2>Ahorra en cada compra</h2>
+        <p>
+          Ahorra en cada compra. antes de empezar tu compra, mira nuestras
+          promociones y productos en oferta.
+        </p>
+      </div>
+    </div>
+    <section>
+      <div class="empresa">
+        <div class="text-empresa">
+          <h4>¿Quiénes somos?</h4>
+          <p>
+            Nuestra empresa se encarga de suplir diferentes necesidades para que
+            nuestras mascotas se sientan mucho mas a gusto y cómodas con
+            productos de calidad y garantizados para que la vida de nuestros
+            amigos animales estén excelentes.
+          </p>
+          <br />
+          <p class="p-negrita">En PetsFriens las mascotas son primero!</p>
+        </div>
+        <div class="imagen-empresa">
+          <img
+            src="~/img/peludo.jpg"
+            alt
+            width="100%"
+            class="img-empresa" />
+          <img src="assets/logo.png" alt class="logo" />
+        </div>
+      </div>
+      <div class="mision">
+        <div class="mision-2">
+          <div class="imagen-mision">
+            <img
+              src="~/img/mision.jpg"
+              alt
+              width="300px"
+              class="img-mision" />
+          </div>
+          <div class="text-mision">
+            <h4>Nuestra Misión</h4>
+            <p>
+              Somos una empresa consolidada desde 2024 con una misión clara:
+              mejorar la vida de nuestros amigos animales. Trabajamos cada día
+              para suplir todas sus necesidades, ofreciendo servicios
+              veterinarios de calidad, apoyo alimentario y acompañamiento a sus
+              dueños, porque creemos que cada mascota merece bienestar, amor y
+              cuidado.
+            </p>
+          </div>
+        </div>
+        <p>
+          Nos apasiona crear un mundo donde los animales sean tratados con
+          respeto y cariño, y donde cada familia pueda disfrutar de una vida más
+          cómoda, feliz y versátil junto a su compañero peludo. En cada
+          producto, servicio o ayuda, ponemos el corazón para que humanos y
+          animales vivan mejor, juntos.
+        </p>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Servicio al cliente</a></li>
+          <li><a href="#">Misión</a></li>
+          <li><a href="#">Visión</a></li>
+          <li><a href="#">¿Cómo comprar?</a></li>
+          <li><a href="#">Catálogo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+          <li><a href="#">Protección de datos</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">SIC PQR</a></li>
+          <li><a href="#">Tratamiento de datos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Medios de pago</a></li>
+          <li><a href="#">Estatuto del consumidor</a></li>
+          <li><a href="#">Mapa del sitio</a></li>
+          <li><a href="#">SIC Comercio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <ul>
+          <li><a href="#">Descarga la APP Homecenter</a></li>
+          <li><a href="#">Apple Store</a></li>
+          <li><a href="#">Google Store</a></li>
+        </ul>
+        <div class="iconosFooter">
+          <a href="#"><img src="~/img/facebook.PNG" alt="Facebook"></a>
+          <a href="#"><img src="~/img/instagram.PNG" alt="Instagram"></a>
+          <a href="#"><img src="~/img/youtube.PNG" alt="Youtube"></a>
+          <a href="#"><img src="~/img/google.PNG" alt="Google"></a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+      if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('activo');
+          console.log("Menú toggled");
+        });
+      } else {
+        console.error("No se encontró el botón o el menú.");
+      }
+    });
+</script>
+  </body>
+</html>

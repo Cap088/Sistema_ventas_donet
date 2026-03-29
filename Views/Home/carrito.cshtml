@@ -1,0 +1,174 @@
+@* retirar layout de ruta de .net *@
+@{
+  Layout = null;
+}
+
+@*Inicio del codigo html*@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito - Petsfriends</title>
+    <link rel="stylesheet" href="~/css/Carrito.css" />
+    <link rel="stylesheet" href="~/css/styles.css">
+  </head>
+  <body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="/Home/Index">
+                    <img src="~/img/logo/logo.png" alt="PetsFriend">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="/Home/productos">Productos</a></li>
+                    <li><a href="/Home/servicios">Servicios</a></li>
+                    <li><a href="/Home/nosotros">Nosotros</a></li>
+                    <li><a href="/Home/contactanos">Contactanos</a></li>
+
+                    @if (Context.Session.GetString("user_name") != null)
+                    {
+                        <li class="user-info">
+                            <span style="color: #ff9100; font-weight: bold;">Hola,
+                                @Context.Session.GetString("user_name")</span>
+                            </li>
+
+                            @if (Context.Session.GetString("rol") == "administrador")
+                            {
+                                <li>
+                                    <a href="/Admin/Dashboard" style="color: #00bcd4; font-weight: bold;">Panel Admin</a>
+                                </li>
+                            }
+
+                            <li>
+                                <a href="/Home/Logout" onclick="localStorage.removeItem('carrito');"
+                                style="color: rgb(43, 42, 42);"> Cerrar Sesión</a>
+                            </li>
+                        }
+                    else
+                        {
+                            <li><a href="/Home/Login">Login</a></li>
+                        }
+
+                        <a href="/Home/Carrito" class="carrito-link">🛒 <span id="contador-carrito">0</span></a>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+    <main id="carrito-container" class="carrito-container">
+      <!-- Productos se llenan con JS -->
+    </main>
+
+    <!-- Modal de Compra Exitosa -->
+    <div id="compra-exitosa-modal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="cerrar" onclick="cerrarCompraExitosa()">×</span>
+        <h2>¡Compra Exitosa!</h2>
+        <p>Gracias por tu compra. Tu pedido ha sido procesado con éxito.</p>
+        <button onclick="cerrarCompraExitosa()">Volver a la tienda</button>
+      </div>
+    </div>
+<input type="hidden" id="usuario-logeado" value='@(Context.Session.GetString("user_name") != null ? "true" : "false")'>
+    <script>
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+function renderCarrito() {
+  const container = document.getElementById("carrito-container");
+  container.innerHTML = "";
+
+  if (carrito.length === 0) {
+    container.innerHTML = "<p class='carrito-vacio'>Tu carrito está vacío.</p>";
+    return;
+  }
+
+  let total = 0;
+  carrito.forEach((item, index) => {
+    total += item.precio * item.cantidad;
+
+    const productoDiv = document.createElement("div");
+    productoDiv.className = "item-carrito"; // Coincide con tu CSS
+
+    productoDiv.innerHTML = `
+      <img src="${item.imagen}" alt="${item.nombre}">
+      <div class="detalles-item">
+        <h3>${item.nombre}</h3>
+        <p>Precio: $${parseFloat(item.precio).toLocaleString()}</p>
+        <div class="controles-cantidad">
+            <button type="button" onclick="cambiarCantidad(${index}, -1)">-</button>
+            <span>${item.cantidad}</span>
+            <button type="button" onclick="cambiarCantidad(${index}, 1)">+</button>
+        </div>
+        <p class="subtotal-item">Subtotal: $${(item.precio * item.cantidad).toLocaleString()}</p>
+      </div>
+      <button class="btn-eliminar" onclick="eliminarProducto(${index})">Eliminar</button>
+    `;
+    container.appendChild(productoDiv);
+  });
+
+  const resumen = document.createElement("div");
+  resumen.className = "total-carrito"; // Coincide con tu CSS
+  resumen.innerHTML = `
+    <h3>Total a pagar: $${total.toLocaleString()}</h3>
+    <button class="btn-finalizar" onclick="finalizarCompra()">Ir a Pagar</button>
+  `;
+  container.appendChild(resumen);
+}
+
+      function cambiarCantidad(index, cambio) {
+        carrito[index].cantidad += cambio;
+        if (carrito[index].cantidad <= 0) {
+          carrito.splice(index, 1);
+        }
+        actualizar();
+      }
+
+      function eliminarProducto(index) {
+        carrito.splice(index, 1);
+        actualizar();
+      }
+
+      function actualizar() {
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        renderCarrito();
+      }
+
+    function finalizarCompra() {
+    // Verificamos la sesión desde el input oculto que pusimos en el paso anterior
+    const estaLogeado = document.getElementById('usuario-logeado').value;
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    // Validación de carrito vacío
+    if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    // Validación de sesión
+    if (estaLogeado === 'false') {
+        // Alerta que evita comprar si no hay sesion iniciada
+        alert("No has ingresado, por favor inicia sesión");
+        window.location.href = "/Home/login"; // Redirige al login
+    } else {
+        // Redirige a la ruta que ya tienes en app.py
+        window.location.href = "/Home/checkout";
+    }
+}
+
+      function cerrarCompraExitosa() {
+        document.getElementById("compra-exitosa-modal").style.display = "none";
+        // Opcional: redirige a index.html
+
+        window.location.href = "index.html";
+      }
+
+      renderCarrito();
+    </script>
+  </body>
+</html>
